@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@700&family=Press+Start+2P&display=swap');
+
+:root{
+  --neon: #00ffea;
+}
+
+.navbar-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--neon);
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    margin: 6px 0;
+    letter-spacing: 5px;
+    z-index: 1;
+}
+
+.navbar-brand::before {
+    content: 'Movie Pulse';
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    z-index: 0;
+    filter: blur(10px);
+    opacity: 0.6;
+    text-shadow: 0 0 15px var(--neon), 0 0 30px var(--neon);
+}
+
+.navbar-brand::after {
+    content: 'Movie Pulse';
+    position: absolute;
+    inset: 0;
+    color: var(--neon);
+    z-index: 0;
+    filter: blur(20px);
+    opacity: 0.4;
+    text-shadow: 0 0 20px var(--neon), 0 0 40px var(--neon);
+}
+
+form { justify-content: center; margin: auto; }
+.navbar-nav { display:flex; width:100%; justify-content:space-around; font-size:18px; align-items:center; }
+.navbar-nav > li:hover { background-color: rgba(209,171,18,0.15); border-radius:6px; }
+
+main { background-color: #ddd; min-height: 70vh; }
+
+.mainContainer {
+    display: grid;
+    padding: 10px 0;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.mainContainer > .card {
+    width: 90%;
+    margin-inline: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 5px;
+    background-color: white;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+
+.imageDiv { max-height: 360px; overflow: hidden; display:flex; align-items:center; justify-content:center; background:#f4f4f4; }
+.card-img-top2 { width:100%; height:100%; object-fit:cover; display:block; }
+
+.mainContainer .card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+
+.titleDiv { display:flex; justify-content: space-between; align-items:center; padding: .5rem 1rem 0 1rem; }
+.card-body { padding: .5rem 1rem 1rem 1rem; }
+
+.rating { margin: .4rem 0; color:#333; font-weight:600; }
+
+@media (max-width: 560px) {
+    .mainContainer > .card { width: 92%; }
+}
